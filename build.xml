@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="prak5" default="javadoc" basedir=".">
+
+    <!-- Основні змінні -->
+    <property name="src.dir" location="src"/>
+    <property name="doc.dir" location="doc"/>
+
+    <!-- Завдання для створення Javadoc -->
+    <target name="javadoc" description="Генерує спільну Javadoc для task1 і task2">
+        <!-- Створюємо папку для документації -->
+        <mkdir dir="${doc.dir}" />
+
+        <!-- Виводимо для перевірки -->
+        <echo>Base dir: ${basedir}</echo>
+        <echo>Source dir: ${src.dir}</echo>
+        <echo>Doc dir: ${doc.dir}</echo>
+
+        <!-- Генерація документації -->
+        <javadoc destdir="${doc.dir}" author="true" version="true" use="true"
+                 windowtitle="Документація Lab4"
+                 doctitle="Лабораторна робота №4">
+
+            <!-- Включаємо обидва пакети -->
+            <packageset dir="${src.dir}">
+                <include name="task1/**"/>
+                <include name="task2/**"/>
+            </packageset>
+
+            <!-- Вказуємо шлях до вихідних файлів -->
+            <sourcepath>
+                <pathelement path="${src.dir}"/>
+            </sourcepath>
+
+            <!-- Кодування -->
+            <arg value="-encoding"/>
+            <arg value="UTF-8"/>
+            <arg value="-charset"/>
+            <arg value="UTF-8"/>
+        </javadoc>
+    </target>
+    <!-- Очистка -->
+    <target name="clean">
+            <delete dir="${doc.dir}"/>
+    </target>
+</project>
+
